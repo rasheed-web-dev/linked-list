@@ -48,6 +48,17 @@ class LinkedList {
     return undefined;
   }
 
+  getTail() {
+    if (this.head.next == null) {
+      return undefined;
+    }
+    let iterator = this.head;
+    while (iterator.next != null) {
+      iterator = iterator.next;
+    }
+    return iterator.value;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -63,11 +74,13 @@ class LinkedList {
 
 let list = new LinkedList();
 console.log("head: " + list.getHead());
+console.log("tail: " + list.getTail());
 list.append(4);
 list.append(3);
 list.append(2);
 list.append(1);
-list.prepend(1);
+list.prepend(15);
 list.toString();
 console.log(list.size());
 console.log("head: " + list.getHead());
+console.log("tail: " + list.getTail());
