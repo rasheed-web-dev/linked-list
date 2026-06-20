@@ -31,6 +31,16 @@ class LinkedList {
     this.head.next = tmp;
   }
 
+  size() {
+    let sum = 0;
+    let tmp = this.head;
+    while (tmp.next != null) {
+      sum++;
+      tmp = tmp.next;
+    }
+    return sum;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -45,10 +55,10 @@ class LinkedList {
 }
 
 let list = new LinkedList();
-list.prepend(5);
 list.append(4);
 list.append(3);
 list.append(2);
 list.append(1);
 list.prepend(1);
 list.toString();
+console.log(list.size());
