@@ -20,6 +20,17 @@ class LinkedList {
     iterator.next = tmp;
   }
 
+  prepend(value) {
+    const tmp = new Node();
+    tmp.value = value;
+    if (this.head.next == null) {
+      this.head.next = tmp;
+      return;
+    }
+    tmp.next = this.head.next;
+    this.head.next = tmp;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -34,8 +45,10 @@ class LinkedList {
 }
 
 let list = new LinkedList();
+list.prepend(5);
 list.append(4);
 list.append(3);
 list.append(2);
 list.append(1);
+list.prepend(1);
 list.toString();
