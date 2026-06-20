@@ -1,0 +1,41 @@
+class Node {
+  constructor() {
+    this.value = null;
+    this.nextNode = null;
+  }
+}
+class LinkedList {
+  constructor() {
+    const h = new Node();
+    this.head = h;
+  }
+
+  append(value) {
+    const tmp = new Node();
+    tmp.value = value;
+    let iterator = this.head;
+    while (iterator.next != null) {
+      iterator = iterator.next;
+    }
+    iterator.next = tmp;
+  }
+
+  toString() {
+    if (this.head.next == null) {
+      console.log("null");
+    }
+    let iterator = this.head.next;
+    while (iterator != null) {
+      process.stdout.write(`(${iterator.value}) -> `);
+      iterator = iterator.next;
+    }
+    console.log("null");
+  }
+}
+
+let list = new LinkedList();
+list.append(4);
+list.append(3);
+list.append(2);
+list.append(1);
+list.toString();
