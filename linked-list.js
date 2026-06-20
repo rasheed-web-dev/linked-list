@@ -41,6 +41,13 @@ class LinkedList {
     return sum;
   }
 
+  getHead() {
+    if (this.head.next != null) {
+      return this.head.next.value;
+    }
+    return undefined;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -55,6 +62,7 @@ class LinkedList {
 }
 
 let list = new LinkedList();
+console.log("head: " + list.getHead());
 list.append(4);
 list.append(3);
 list.append(2);
@@ -62,3 +70,4 @@ list.append(1);
 list.prepend(1);
 list.toString();
 console.log(list.size());
+console.log("head: " + list.getHead());
