@@ -111,6 +111,24 @@ class LinkedList {
     return -1;
   }
 
+  insertAt(index, ...vals) {
+    if (index < 0 || index > this.size()) {
+      throw RangeError("out of bound");
+    }
+    let tmp = this.head;
+    let i = 0;
+    while (i < index) {
+      tmp = tmp.next;
+      i++;
+    }
+    for (let n of vals) {
+      let newNode = new Node();
+      newNode.value = n;
+      newNode.next = tmp.next;
+      tmp.next = newNode;
+    }
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -128,9 +146,8 @@ let list = new LinkedList();
 list.append(4);
 list.append(3);
 list.append(2);
-list.append(1);
+list.append(7);
 list.prepend(15);
 list.toString();
-console.log(list.contains(4));
-console.log(list.contains(15));
-console.log(list.contains(1));
+list.insertAt(5, 10, 11, 12, 13);
+list.toString();
