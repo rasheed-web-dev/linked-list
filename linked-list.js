@@ -59,6 +59,22 @@ class LinkedList {
     return iterator.value;
   }
 
+  at(index) {
+    if (this.head.next == null) {
+      return undefined;
+    }
+    let tmp = this.head.next;
+    let i = 0;
+    while (i < index) {
+      tmp = tmp.next;
+      i++;
+    }
+    if (tmp) {
+      return tmp.value;
+    }
+    return undefined;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -84,3 +100,9 @@ list.toString();
 console.log(list.size());
 console.log("head: " + list.getHead());
 console.log("tail: " + list.getTail());
+console.log("at 0: " + list.at(0));
+console.log("at 1: " + list.at(1));
+console.log("at 2: " + list.at(2));
+console.log("at 3: " + list.at(3));
+console.log("at 4: " + list.at(4));
+console.log("at 5: " + list.at(5));
