@@ -95,6 +95,22 @@ class LinkedList {
     return false;
   }
 
+  findIndex(val) {
+    if (this.head.next == null) {
+      return -1;
+    }
+    let tmp = this.head;
+    let i = 0;
+    while (tmp != null) {
+      if (tmp.value == val) {
+        return i;
+      }
+      i++;
+      tmp = tmp.next;
+    }
+    return -1;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -110,16 +126,19 @@ class LinkedList {
 
 let list = new LinkedList();
 console.log(list.pop());
-console.log(list.contains(15));
+process.stdout.write("index: ");
+console.log(list.findIndex(15));
 list.append(4);
 list.append(3);
 list.append(2);
 list.append(1);
 list.prepend(15);
 list.toString();
-console.log(list.contains(15));
+process.stdout.write("index: ");
+console.log(list.findIndex(15));
 console.log(list.size());
 console.log(list.pop());
 list.toString();
 console.log(list.size());
-console.log(list.contains(15));
+process.stdout.write("index: ");
+console.log(list.findIndex(1));
