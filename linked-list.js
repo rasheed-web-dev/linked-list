@@ -150,25 +150,17 @@ class LinkedList {
 
   toString() {
     if (this.head.next == null) {
-      console.log("null");
+      return "null";
     }
+    let str = "";
     let iterator = this.head.next;
     while (iterator != null) {
-      process.stdout.write(`(${iterator.value}) -> `);
+      str += `(${iterator.value}) -> `;
       iterator = iterator.next;
     }
-    console.log("null");
+    str += "null";
+    return str;
   }
 }
 
-let list = new LinkedList();
-list.append(4);
-list.append(3);
-list.append(2);
-list.append(7);
-list.prepend(15);
-list.toString();
-list.insertAt(5, 10, 11, 12, 13);
-list.toString();
-list.removeAt(0);
-list.toString();
+export { LinkedList };
