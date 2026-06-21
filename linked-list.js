@@ -75,6 +75,15 @@ class LinkedList {
     return undefined;
   }
 
+  pop() {
+    if (this.head.next == null) {
+      return undefined;
+    }
+    const val = this.head.next.value;
+    this.head.next = this.head.next.next;
+    return val;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -89,8 +98,7 @@ class LinkedList {
 }
 
 let list = new LinkedList();
-console.log("head: " + list.getHead());
-console.log("tail: " + list.getTail());
+console.log(list.pop());
 list.append(4);
 list.append(3);
 list.append(2);
@@ -98,11 +106,6 @@ list.append(1);
 list.prepend(15);
 list.toString();
 console.log(list.size());
-console.log("head: " + list.getHead());
-console.log("tail: " + list.getTail());
-console.log("at 0: " + list.at(0));
-console.log("at 1: " + list.at(1));
-console.log("at 2: " + list.at(2));
-console.log("at 3: " + list.at(3));
-console.log("at 4: " + list.at(4));
-console.log("at 5: " + list.at(5));
+console.log(list.pop());
+list.toString();
+console.log(list.size());
