@@ -86,7 +86,7 @@ class LinkedList {
 
   contains(val) {
     let tmp = this.head;
-    while (tmp.next != null) {
+    while (tmp != null) {
       if (tmp.value == val) {
         return true;
       }
@@ -125,20 +125,12 @@ class LinkedList {
 }
 
 let list = new LinkedList();
-console.log(list.pop());
-process.stdout.write("index: ");
-console.log(list.findIndex(15));
 list.append(4);
 list.append(3);
 list.append(2);
 list.append(1);
 list.prepend(15);
 list.toString();
-process.stdout.write("index: ");
-console.log(list.findIndex(15));
-console.log(list.size());
-console.log(list.pop());
-list.toString();
-console.log(list.size());
-process.stdout.write("index: ");
-console.log(list.findIndex(1));
+console.log(list.contains(4));
+console.log(list.contains(15));
+console.log(list.contains(1));
