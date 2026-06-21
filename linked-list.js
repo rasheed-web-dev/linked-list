@@ -84,6 +84,17 @@ class LinkedList {
     return val;
   }
 
+  contains(val) {
+    let tmp = this.head;
+    while (tmp.next != null) {
+      if (tmp.value == val) {
+        return true;
+      }
+      tmp = tmp.next;
+    }
+    return false;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -99,13 +110,16 @@ class LinkedList {
 
 let list = new LinkedList();
 console.log(list.pop());
+console.log(list.contains(15));
 list.append(4);
 list.append(3);
 list.append(2);
 list.append(1);
 list.prepend(15);
 list.toString();
+console.log(list.contains(15));
 console.log(list.size());
 console.log(list.pop());
 list.toString();
 console.log(list.size());
+console.log(list.contains(15));
