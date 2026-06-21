@@ -129,6 +129,25 @@ class LinkedList {
     }
   }
 
+  removeAt(index) {
+    if (index < 0 || index > this.size() - 1) {
+      throw RangeError("out of bound");
+    }
+    if (index == 0) {
+      this.head.next = this.head.next.next;
+      return;
+    }
+    let last = this.head;
+    let tmp = this.head.next;
+    let i = 0;
+    while (i < index) {
+      last = tmp;
+      tmp = tmp.next;
+      i++;
+    }
+    last.next = tmp.next;
+  }
+
   toString() {
     if (this.head.next == null) {
       console.log("null");
@@ -150,4 +169,6 @@ list.append(7);
 list.prepend(15);
 list.toString();
 list.insertAt(5, 10, 11, 12, 13);
+list.toString();
+list.removeAt(0);
 list.toString();
